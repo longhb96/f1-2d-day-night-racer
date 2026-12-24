@@ -44,8 +44,8 @@ typedef struct {
     int8_t   throttle;        /* -100 (brake) .. 0 .. +100 (gas) */
     uint16_t ldr_raw;         /* 0..4095 raw 12-bit ADC sample from PA3 */
     bool     is_night;        /* Hysteresis-filtered Day/Night flag */
-    bool     btn_drs_pressed; /* One-shot debounced PA0 EXTI0 event */
-    bool     btn_long_press;  /* Hold PA0 > 2s in Menu -> Standby Mode */
+    bool     btn_drs_pressed; /* Debounced PA0 press, latched until F1_Input_Consume() reads it */
+    bool     btn_long_press;  /* PA0 held >= 2 s; only STATE_MENU acts on it (-> Standby) */
 } F1_Input_t;
 
 typedef struct {
@@ -60,9 +60,10 @@ typedef struct {
 typedef struct {
     F1_GameState_t  state;
     int16_t         player_x;       /* Player car center X (px, 0..239) */
-    int16_t         road_center_x;  /* Current curved road center X */
+    int16_t         road_center_x;  /* Road center X; one value for the whole screen */
     uint16_t        road_offset_y;  /* Scrolling dash/curb phase */
     uint16_t        speed;          /* Simulated km/h (80..340) */
+    uint16_t        max_speed;      /* Highest speed this race, for UART telemetry */
     uint32_t        distance_m;     /* Distance traveled (m) */
     uint32_t        score;
     uint32_t        best_score;
@@ -73,7 +74,7 @@ typedef struct {
     uint8_t         lights_count;   /* Sprint 2: 0..5 illuminated red lights */
     uint16_t        reaction_ms;    /* Sprint 2: 1 ms launch reaction time */
     F1_Entity_t     entities[F1_MAX_ENTITIES];
-    F1_SoundEvent_t sound_evt;
+    F1_SoundEvent_t sound_evt;      /* Cleared only after a successful queue put */
 } F1_FrameState_t;
 
 #endif /* F1_TYPES_H */
