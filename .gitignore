@@ -1,6 +1,8 @@
-# STM32CubeIDE build outputs
+# STM32CubeIDE build outputs (root & subfolder)
 Debug/
 Release/
+STM32CubeIDE/Debug/
+STM32CubeIDE/Release/
 *.o
 *.d
 *.su
@@ -12,8 +14,28 @@ Release/
 *.list
 *.srec
 
+# CubeMX backups & metadata
+.mxproject
+backup_*.ioc
+
+# TouchGFX build, backups & simulator intermediates
+# (Keep TouchGFX/generated/ committed so teammates can build in CubeIDE without TouchGFX Designer)
+TouchGFX/*_backup.touchgfx
+TouchGFX/build/
+TouchGFX/simulator/gcc/
+TouchGFX/simulator/msvs/Debug/
+TouchGFX/simulator/msvs/Release/
+TouchGFX/simulator/msvs/.vs/
+TouchGFX/target/generated/.DS_Store
+Middlewares/ST/touchgfx_backup*/
+
+# Other IDE toolchains (team standardizes on STM32CubeIDE)
+EWARM/
+MDK-ARM/
+
 # Eclipse / STM32CubeIDE workspace metadata
 .metadata/
+STM32CubeIDE/.settings/
 *.launch
 .cproject.bak
 .project.bak
